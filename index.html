@@ -65,6 +65,23 @@
   .subhead{font-weight:400;font-size:clamp(24px,2.6vw,30px);color:var(--soft);margin:8px 0 18px}
   .work + .subhead{margin-top:72px}
   .lead-note{font-size:clamp(24px,2.8vw,32px);line-height:1.35;color:#4a463f;max-width:620px;margin-bottom:56px}
+  #education{padding-top:20px}
+  .school{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:30px 0 0;border-top:1px solid var(--line)}
+  .school h3{font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.2}
+  .school .org{display:block;font-size:17px;color:var(--soft);font-style:italic;margin-top:4px}
+  .school .yr{font-size:14px;color:var(--soft);letter-spacing:.1em;white-space:nowrap}
+  .gpa{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:22px 0 10px;padding-bottom:34px;border-bottom:1px solid var(--line)}
+  .gpa .gpa-num{font-size:40px;line-height:1;margin-left:6px}
+  .gpa .gpa-of{color:var(--soft);font-size:18px}
+  .gpa .gpa-note{font-style:italic;color:var(--soft);font-size:17px;margin-left:6px}
+  #education .subhead{margin-top:56px}
+  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 32px}
+  .course{border-top:1px solid var(--line);padding:18px 0 14px}
+  .course h4{font-weight:400;font-size:21px;line-height:1.25}
+  .course .cmeta{display:block;font-size:14px;font-style:italic;color:var(--soft);margin-top:2px}
+  .course ul{list-style:none;margin-top:8px}
+  .course li{position:relative;padding-left:16px;font-size:16px;line-height:1.5;color:#6b665e;font-style:italic}
+  .course li::before{content:"–";position:absolute;left:0;color:var(--gold);font-style:normal}
   #experience{padding-top:20px}
   .about p{font-size:clamp(24px,3vw,30px);line-height:1.55}
   .about p em{color:var(--gold)}
@@ -83,10 +100,13 @@
   .reveal{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}
   .reveal.in{opacity:1;transform:none}
 
+  @media(max-width:900px) and (min-width:641px){.courses{grid-template-columns:1fr 1fr}}
   @media(max-width:640px){
     nav{flex-direction:column;gap:18px;padding:28px 20px}
     nav ul{gap:14px 20px;flex-wrap:wrap;justify-content:center;font-size:11px;letter-spacing:.22em}
     .hobbies{grid-template-columns:1fr;gap:26px}
+    .courses{grid-template-columns:1fr}
+    .school{flex-direction:column;gap:6px}
     .hobbies > div{border-left:0;padding:0}
     .work a{grid-template-columns:40px 1fr}
     .work .yr{display:none}
@@ -102,6 +122,7 @@
   <a href="#" class="mark script">HM</a>
   <ul class="caps">
     <li><a href="#about">About Me</a></li>
+    <li><a href="#education">Education</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#hobbies">Hobbies</a></li>
@@ -121,8 +142,42 @@
   <div class="sig script reveal">"Success is not final, failure is not fatal: it is the courage to continue that counts." - Winston Churchill</div>
 </section>
 
-<section class="block" id="experience">
+<section class="block" id="education">
   <p class="lead-note script reveal">Since you're reading this, you must be here for a reason. Let me show you why I'm qualified:</p>
+  <div class="label caps reveal">Education</div>
+  <div class="school reveal">
+    <div><h3>Lehigh University</h3><span class="org">B.S. in Computer Engineering · Bethlehem, PA</span></div>
+    <span class="yr">Expected May 2027</span>
+  </div>
+  <div class="gpa reveal">
+    <span class="caps">GPA</span>
+    <!-- EDIT: replace 0.00 with your GPA -->
+    <span class="gpa-num script">0.00</span><span class="gpa-of">/ 4.00</span>
+    <span class="gpa-note">(could be better; could also be worse)</span>
+  </div>
+
+  <h4 class="subhead script reveal">Relevant Coursework</h4>
+  <!-- EDIT: replace each "write a sentence here" with what you learned; copy an <li> to add more bullets -->
+  <div class="courses">
+      <div class="course reveal"><h4>Operating System Design</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
+      <div class="course reveal"><h4>Systems Software</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
+      <div class="course reveal"><h4>Computer Architecture</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
+      <div class="course reveal"><h4>Discrete Math</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
+      <div class="course reveal"><h4>Linear Algebra</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
+      <div class="course reveal"><h4>Digital System Design</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
+      <div class="course reveal"><h4>FPGA Laboratory</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
+      <div class="course reveal"><h4>Microcontroller Laboratory</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
+      <div class="course reveal"><h4>Mobile Robotics</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
+  </div>
+
+  <h4 class="subhead script reveal">Non-Relevant Coursework</h4>
+  <div class="courses">
+      <div class="course reveal"><h4>GS191: Colonial South Asia</h4><span class="cmeta">History · Fall 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+      <div class="course reveal"><h4>Course Name</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
+  </div>
+</section>
+
+<section class="block" id="experience">
   <div class="label caps reveal">Experience</div>
   <h4 class="subhead script reveal">Relevant</h4>
   <ul class="work">
