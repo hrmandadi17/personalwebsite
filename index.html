@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hardhik Mandadi</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sacramento@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/300.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400-italic.css">
@@ -15,27 +16,26 @@
   body{background:var(--ivory);color:var(--ink);
     font-family:"Cormorant Garamond","Garamond","Times New Roman",serif;font-weight:300;font-size:20px;line-height:1.7}
   a{color:inherit;text-decoration:none}
-  .script{font-family:"Sacramento","Segoe Script","Brush Script MT",cursive;font-weight:400}
+  .script{font-family:"Instrument Serif","Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.015em}
   .caps{font-size:12px;letter-spacing:.32em;text-transform:uppercase;font-weight:400;color:var(--soft)}
 
-  body{position:relative}
-  nav{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:36px 32px;display:flex;justify-content:space-between;align-items:center}
+  nav{max-width:1040px;margin:0 auto;padding:36px 32px;display:flex;justify-content:space-between;align-items:center}
   nav .mark{font-size:34px;line-height:1}
   nav ul{display:flex;gap:40px;list-style:none}
   nav ul a{position:relative}
   nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--ink);transition:right .4s ease}
   nav ul a:hover::after{right:0}
 
-  .hero{position:relative;min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 32px}
+  .hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 32px}
   .hero h1{font-size:clamp(72px,13vw,168px);line-height:1;font-weight:400;
     clip-path:inset(0 100% 0 0);animation:write 2.6s cubic-bezier(.6,.1,.2,1) .3s forwards;padding:0 .15em}
   @keyframes write{to{clip-path:inset(0 0 0 0)}}
-  .rule{width:0;height:1px;background:var(--gold);margin:34px auto 26px;flex:none;animation:grow 1.4s ease 2.4s forwards}
+  .rule{width:0;height:1px;background:var(--gold);margin:34px auto 26px;animation:grow 1.4s ease 2.4s forwards}
   @keyframes grow{to{width:80px}}
   .hero p{font-style:italic;font-size:clamp(20px,2.4vw,26px);color:var(--soft);opacity:0;animation:fade 1.2s ease 2.8s forwards}
   @keyframes fade{to{opacity:1}}
 
-  section.block{max-width:760px;margin:0 auto;padding:110px 32px}
+  section.block{max-width:840px;margin:0 auto;padding:110px 32px}
   .label{display:flex;align-items:center;gap:18px;margin-bottom:46px}
   .label::after{content:"";flex:1;height:1px;background:var(--line)}
 
@@ -43,6 +43,12 @@
   .work li:last-child{border-bottom:1px solid var(--line)}
   .work a{display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;padding:30px 0;transition:padding .5s ease}
   .work a:hover{padding-left:14px}
+  .work .entry{display:grid;grid-template-columns:38px 1fr auto;gap:0 22px;align-items:baseline;padding:34px 0}
+  .entry h3{font-weight:400;font-size:clamp(24px,2.6vw,30px);line-height:1.2}
+  .entry .org{display:block;font-size:17px;color:var(--soft);font-style:italic;margin-top:4px}
+  .entry .desc{font-size:18px;line-height:1.6;color:#45423c;margin-top:12px;max-width:560px}
+  .entry .tech{font-size:10.5px;letter-spacing:.22em;margin-top:14px;line-height:1.9}
+  .entry .yr{white-space:nowrap}
   .work .no{font-size:14px;color:var(--soft);font-style:italic}
   .work h3{font-weight:400;font-size:clamp(28px,3.6vw,38px);line-height:1.2}
   .work h3 + span{display:block;font-size:17px;color:var(--soft);font-style:italic;margin-top:4px}
@@ -50,12 +56,23 @@
   .work .arrow{display:inline-block;margin-left:10px;opacity:0;transform:translateX(-6px);transition:.4s;color:var(--gold)}
   .work a:hover .arrow{opacity:1;transform:none}
 
+  .hobbies{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .hobbies > div{padding:6px 28px 6px 0;border-left:1px solid var(--line);padding-left:28px}
+  .hobbies > div:first-child{border-left:0;padding-left:0}
+  .hobbies h3{font-weight:400;font-size:clamp(24px,2.6vw,30px);line-height:1.2}
+  .hobbies p{font-style:italic;color:var(--soft);font-size:17px;margin-top:8px}
+
+  .subhead{font-weight:400;font-size:clamp(24px,2.6vw,30px);color:var(--soft);margin:8px 0 18px}
+  .work + .subhead{margin-top:72px}
+  .lead-note{font-size:clamp(24px,2.8vw,32px);line-height:1.35;color:#4a463f;max-width:620px;margin-bottom:56px}
+  #experience{padding-top:20px}
   .about p{font-size:clamp(24px,3vw,30px);line-height:1.55}
   .about p em{color:var(--gold)}
   .sig{font-size:56px;margin-top:30px;line-height:1}
 
   .contact{text-align:center;padding:140px 32px 120px}
   .contact h2{font-size:clamp(64px,10vw,120px);font-weight:400;line-height:1}
+  .contact .caps:first-of-type{margin-bottom:14px}
   .contact a.mail{display:inline-block;margin-top:24px;font-size:24px;font-style:italic;border-bottom:1px solid var(--soft);padding-bottom:2px;transition:color .3s,border-color .3s}
   .contact a.mail:hover{color:var(--gold);border-color:var(--gold)}
   .links{margin-top:40px;display:flex;justify-content:center;gap:36px}
@@ -67,99 +84,78 @@
   .reveal.in{opacity:1;transform:none}
 
   @media(max-width:640px){
-    nav ul{gap:22px}
+    nav{flex-direction:column;gap:18px;padding:28px 20px}
+    nav ul{gap:14px 20px;flex-wrap:wrap;justify-content:center;font-size:11px;letter-spacing:.22em}
+    .hobbies{grid-template-columns:1fr;gap:26px}
+    .hobbies > div{border-left:0;padding:0}
     .work a{grid-template-columns:40px 1fr}
     .work .yr{display:none}
-  }
-
-  /* greenery */
-  :root{--sage:#7d8f6c;--sage-soft:#e3e9db;--clay:#b59a7e}
-  .plant{display:block;overflow:visible}
-  .plant path{fill:none;stroke:var(--sage);stroke-linecap:round;stroke-linejoin:round;
-    stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(.45,0,.2,1)}
-  .plant .leaf{fill:var(--sage-soft);fill-opacity:0;
-    transition:stroke-dashoffset 1.6s cubic-bezier(.45,0,.2,1) .7s,fill-opacity 1.4s ease 1.8s}
-  .plant .rib{opacity:.55;transition-delay:1.4s}
-  .plant .pot{stroke:var(--clay);transition-duration:1.6s}
-  .plant.grow path{stroke-dashoffset:0}
-  .plant.grow .leaf{fill-opacity:1}
-
-  .vine{position:absolute;top:-6px;right:2.2vw;width:54px;z-index:0;stroke-width:1.4;transform-origin:30% 0;
-    animation:sway 8s ease-in-out infinite alternate;pointer-events:none}
-  .vine path{stroke-width:1.9}
-  @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-
-  .flourish{display:flex;align-items:center;justify-content:center;gap:14px;margin:30px auto 22px}
-  .flourish .rule{margin:0}
-  .sprig{width:150px}.sprig path{stroke-width:1.6}
-  .sprig.r{transform:scaleX(-1)}
-
-  .divider{width:96px;margin:0 auto}.divider path{stroke-width:1.3}
-
-  .about-grid{display:grid;grid-template-columns:1fr 170px;gap:40px;align-items:end}
-  .potted{width:170px}.potted path{stroke-width:1.1}
-
-  .contact{position:relative;overflow:hidden}
-  .fern{position:absolute;bottom:-10px;width:120px;opacity:.9;pointer-events:none}
-  .fern path{stroke-width:1.1}
-  .fern.l{left:8%;transform:rotate(-14deg);transform-origin:bottom center}
-  .fern.r{right:8%;transform:scaleX(-1) rotate(-14deg);transform-origin:bottom center}
-  .contact > *:not(.fern){position:relative}
-  .contact .caps:first-of-type{margin-bottom:14px}
-
-  @media(max-width:640px){
-    .vine{width:36px;right:1vw}
-    .sprig{width:90px}
-    .about-grid{grid-template-columns:1fr}.potted{width:130px;margin:0 auto}
-    .fern{width:80px}.fern.l{left:-2%}.fern.r{right:-2%}
-  }
-  @media(prefers-reduced-motion:reduce){
-    .vine{animation:none}.plant path{transition:none!important}.hero h1{animation:none;clip-path:none}
+    .work .entry{grid-template-columns:34px 1fr;gap:0 10px}
+    .work .entry .yr{display:block;grid-column:2;grid-row:1;font-size:12px;letter-spacing:.14em;margin-bottom:6px}
+    .work .entry .no{grid-row:1 / span 2}
   }
 </style>
 </head>
 <body>
-  <svg class="plant vine" id="vine" viewBox="0 0 100 320" aria-hidden="true"><path class="stem" pathLength="1" d="M30 0C10 90 60 170 34 300"/><g transform="translate(26.8 18.8) rotate(27)"><path class="leaf" pathLength="1" d="M0 0C7.2 -12 17.3 -10.8 24 0C17.3 10.8 7.2 12 0 0"/></g><g transform="translate(25.2 40.5) rotate(161.4)"><path class="leaf" pathLength="1" d="M0 0C6.9 -11.5 16.5 -10.3 22.9 0C16.5 10.3 6.9 11.5 0 0"/></g><g transform="translate(25.6 62.2) rotate(16.9)"><path class="leaf" pathLength="1" d="M0 0C6.5 -10.9 15.7 -9.8 21.8 0C15.7 9.8 6.5 10.9 0 0"/></g><g transform="translate(27.4 84.1) rotate(153.9)"><path class="leaf" pathLength="1" d="M0 0C6.2 -10.4 14.9 -9.3 20.7 0C14.9 9.3 6.2 10.4 0 0"/></g><g transform="translate(30.2 106.3) rotate(12.2)"><path class="leaf" pathLength="1" d="M0 0C5.9 -9.8 14.1 -8.8 19.6 0C14.1 8.8 5.9 9.8 0 0"/></g><g transform="translate(33.4 129.1) rotate(151.8)"><path class="leaf" pathLength="1" d="M0 0C5.6 -9.3 13.4 -8.3 18.5 0C13.4 8.3 5.6 9.3 0 0"/></g><g transform="translate(36.7 152.6) rotate(12.7)"><path class="leaf" pathLength="1" d="M0 0C5.2 -8.7 12.6 -7.9 17.5 0C12.6 7.9 5.2 8.7 0 0"/></g><g transform="translate(39.4 177.1) rotate(154.6)"><path class="leaf" pathLength="1" d="M0 0C4.9 -8.2 11.8 -7.4 16.4 0C11.8 7.4 4.9 8.2 0 0"/></g><g transform="translate(41.2 202.7) rotate(17.4)"><path class="leaf" pathLength="1" d="M0 0C4.6 -7.6 11 -6.9 15.3 0C11 6.9 4.6 7.6 0 0"/></g><g transform="translate(41.6 229.7) rotate(161)"><path class="leaf" pathLength="1" d="M0 0C4.3 -7.1 10.2 -6.4 14.2 0C10.2 6.4 4.3 7.1 0 0"/></g><g transform="translate(40.1 258.2) rotate(25.2)"><path class="leaf" pathLength="1" d="M0 0C3.9 -6.5 9.4 -5.9 13.1 0C9.4 5.9 3.9 6.5 0 0"/></g><g transform="translate(36.1 288.4) rotate(169.6)"><path class="leaf" pathLength="1" d="M0 0C3.6 -6 8.6 -5.4 12 0C8.6 5.4 3.6 6 0 0"/></g></svg>
 
 <nav>
-  <a href="#" class="mark script">Hm</a>
+  <a href="#" class="mark script">HM</a>
   <ul class="caps">
-    <li><a href="#work">Work</a></li>
-    <li><a href="#about">About</a></li>
+    <li><a href="#about">About Me</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#hobbies">Hobbies</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
 <header class="hero">
   <h1 class="script">Hardhik Mandadi</h1>
-  <div class="flourish"><svg class="plant sprig l hero-plant" viewBox="0 0 240 60" aria-hidden="true"><path class="stem" pathLength="1" d="M4 40C60 46 140 40 232 22"/><g transform="translate(36.5 42.1) rotate(-36.5)"><path class="leaf" pathLength="1" d="M0 0C10.2 -7 24.5 -6.3 34 0C24.5 6.3 10.2 7 0 0"/><path class="rib" pathLength="1" d="M2.7 0Q17 0.8 27.9 0"/></g><g transform="translate(55.4 42.2) rotate(37.5)"><path class="leaf" pathLength="1" d="M0 0C9.6 -6.6 23.1 -5.9 32.1 0C23.1 5.9 9.6 6.6 0 0"/><path class="rib" pathLength="1" d="M2.6 0Q16 0.8 26.3 0"/></g><g transform="translate(75.4 41.7) rotate(-40.3)"><path class="leaf" pathLength="1" d="M0 0C9.1 -6.2 21.7 -5.6 30.2 0C21.7 5.6 9.1 6.2 0 0"/><path class="rib" pathLength="1" d="M2.4 0Q15.1 0.7 24.7 0"/></g><g transform="translate(96.5 40.6) rotate(34.1)"><path class="leaf" pathLength="1" d="M0 0C8.5 -5.8 20.3 -5.2 28.3 0C20.3 5.2 8.5 5.8 0 0"/><path class="rib" pathLength="1" d="M2.3 0Q14.1 0.7 23.2 0"/></g><g transform="translate(118.6 38.8) rotate(-43.4)"><path class="leaf" pathLength="1" d="M0 0C7.9 -5.4 19 -4.9 26.4 0C19 4.9 7.9 5.4 0 0"/><path class="rib" pathLength="1" d="M2.1 0Q13.2 0.7 21.6 0"/></g><g transform="translate(141.6 36.3) rotate(31.3)"><path class="leaf" pathLength="1" d="M0 0C7.3 -5 17.6 -4.5 24.4 0C17.6 4.5 7.3 5 0 0"/><path class="rib" pathLength="1" d="M2 0Q12.2 0.6 20 0"/></g><g transform="translate(165.4 33.2) rotate(-46)"><path class="leaf" pathLength="1" d="M0 0C6.8 -4.6 16.2 -4.2 22.5 0C16.2 4.2 6.8 4.6 0 0"/><path class="rib" pathLength="1" d="M1.8 0Q11.3 0.6 18.5 0"/></g><g transform="translate(190.1 29.5) rotate(28.8)"><path class="leaf" pathLength="1" d="M0 0C6.2 -4.2 14.8 -3.8 20.6 0C14.8 3.8 6.2 4.2 0 0"/><path class="rib" pathLength="1" d="M1.6 0Q10.3 0.5 16.9 0"/></g><g transform="translate(215.6 25.1) rotate(-48.4)"><path class="leaf" pathLength="1" d="M0 0C5.6 -3.9 13.5 -3.5 18.7 0C13.5 3.5 5.6 3.9 0 0"/><path class="rib" pathLength="1" d="M1.5 0Q9.4 0.5 15.3 0"/></g><g transform="translate(232 22) rotate(-11.1)"><path class="leaf" pathLength="1" d="M0 0C7.1 -4.9 17.1 -4.4 23.8 0C17.1 4.4 7.1 4.9 0 0"/><path class="rib" pathLength="1" d="M1.9 0Q11.9 0.6 19.5 0"/></g></svg><div class="rule"></div><svg class="plant sprig r hero-plant" viewBox="0 0 240 60" aria-hidden="true"><path class="stem" pathLength="1" d="M4 40C60 46 140 40 232 22"/><g transform="translate(36.5 42.1) rotate(-36.5)"><path class="leaf" pathLength="1" d="M0 0C10.2 -7 24.5 -6.3 34 0C24.5 6.3 10.2 7 0 0"/><path class="rib" pathLength="1" d="M2.7 0Q17 0.8 27.9 0"/></g><g transform="translate(55.4 42.2) rotate(37.5)"><path class="leaf" pathLength="1" d="M0 0C9.6 -6.6 23.1 -5.9 32.1 0C23.1 5.9 9.6 6.6 0 0"/><path class="rib" pathLength="1" d="M2.6 0Q16 0.8 26.3 0"/></g><g transform="translate(75.4 41.7) rotate(-40.3)"><path class="leaf" pathLength="1" d="M0 0C9.1 -6.2 21.7 -5.6 30.2 0C21.7 5.6 9.1 6.2 0 0"/><path class="rib" pathLength="1" d="M2.4 0Q15.1 0.7 24.7 0"/></g><g transform="translate(96.5 40.6) rotate(34.1)"><path class="leaf" pathLength="1" d="M0 0C8.5 -5.8 20.3 -5.2 28.3 0C20.3 5.2 8.5 5.8 0 0"/><path class="rib" pathLength="1" d="M2.3 0Q14.1 0.7 23.2 0"/></g><g transform="translate(118.6 38.8) rotate(-43.4)"><path class="leaf" pathLength="1" d="M0 0C7.9 -5.4 19 -4.9 26.4 0C19 4.9 7.9 5.4 0 0"/><path class="rib" pathLength="1" d="M2.1 0Q13.2 0.7 21.6 0"/></g><g transform="translate(141.6 36.3) rotate(31.3)"><path class="leaf" pathLength="1" d="M0 0C7.3 -5 17.6 -4.5 24.4 0C17.6 4.5 7.3 5 0 0"/><path class="rib" pathLength="1" d="M2 0Q12.2 0.6 20 0"/></g><g transform="translate(165.4 33.2) rotate(-46)"><path class="leaf" pathLength="1" d="M0 0C6.8 -4.6 16.2 -4.2 22.5 0C16.2 4.2 6.8 4.6 0 0"/><path class="rib" pathLength="1" d="M1.8 0Q11.3 0.6 18.5 0"/></g><g transform="translate(190.1 29.5) rotate(28.8)"><path class="leaf" pathLength="1" d="M0 0C6.2 -4.2 14.8 -3.8 20.6 0C14.8 3.8 6.2 4.2 0 0"/><path class="rib" pathLength="1" d="M1.6 0Q10.3 0.5 16.9 0"/></g><g transform="translate(215.6 25.1) rotate(-48.4)"><path class="leaf" pathLength="1" d="M0 0C5.6 -3.9 13.5 -3.5 18.7 0C13.5 3.5 5.6 3.9 0 0"/><path class="rib" pathLength="1" d="M1.5 0Q9.4 0.5 15.3 0"/></g><g transform="translate(232 22) rotate(-11.1)"><path class="leaf" pathLength="1" d="M0 0C7.1 -4.9 17.1 -4.4 23.8 0C17.1 4.4 7.1 4.9 0 0"/><path class="rib" pathLength="1" d="M1.9 0Q11.9 0.6 19.5 0"/></g></svg></div>
+  <div class="rule"></div>
   <p>Student, maker &amp; quiet observer of good design.</p>
 </header>
 
-<section class="block" id="work">
-  <div class="label caps reveal">Selected Work</div>
+<section class="block about" id="about">
+  <div class="label caps reveal">About Me</div>
+  <p class="reveal">A few sentences about who you are and what you care about. Write it the way you'd speak — <em>plainly, and with intention.</em> Less is more.</p>
+  <div class="sig script reveal">Hardhik</div>
+</section>
+
+<section class="block" id="experience">
+  <p class="lead-note script reveal">since you're reading this, you're here for a reason. so let me show you why i'm qualified:</p>
+  <div class="label caps reveal">Experience</div>
+  <h4 class="subhead script reveal">Relevant</h4>
   <ul class="work">
-    <li class="reveal"><a href="#"><span class="no">i.</span><div><h3>Project One<span class="arrow">→</span></h3><span>A web application, made with care</span></div><span class="yr">2026</span></a></li>
-    <li class="reveal"><a href="#"><span class="no">ii.</span><div><h3>Project Two<span class="arrow">→</span></h3><span>A small tool for a specific problem</span></div><span class="yr">2026</span></a></li>
-    <li class="reveal"><a href="#"><span class="no">iii.</span><div><h3>Project Three<span class="arrow">→</span></h3><span>Essays &amp; research</span></div><span class="yr">2025</span></a></li>
+    <li class="reveal entry"><span class="no">i.</span><div><h3>Software Engineering Teaching Assistant</h3><span class="org">Lehigh University · Bethlehem, PA</span><p class="desc">Mentor 100+ students through Agile sprints and full-stack development in weekly office hours, helping teams cut sprint delivery delays by 20%.</p><div class="tech caps">TypeScript · HTML/CSS · JDBC · Maven · SQL</div></div><span class="yr">Aug 2025 – Present</span></li>
+    <li class="reveal entry"><span class="no">ii.</span><div><h3>Sensing the World Teaching Assistant</h3><span class="org">Lehigh University · Bethlehem, PA</span><p class="desc">Mentored 30 first-year students per semester on PCB design, sensor integration and embedded programming; every hardware team reached a working final demo.</p><div class="tech caps">Python · Arduino</div></div><span class="yr">Aug – Oct 2026</span></li>
+    <li class="reveal entry"><span class="no">iii.</span><div><h3>Software Engineering Intern</h3><span class="org">ELDÆON · San Francisco, CA (Remote)</span><p class="desc">Connected three Raspberry Pi nodes to a Python backend streaming live telemetry to a React dashboard on AWS: 11 data feeds with 24/7 uptime. Audited the API and added rate limiting and security fixes, cutting backend security issues by 60%.</p><div class="tech caps">Python · React · AWS S3/EC2 · Raspberry Pi</div></div><span class="yr">Sep 2025 – Jul 2026</span></li>
+    <li class="reveal entry"><span class="no">iv.</span><div><h3>Optical Engineering Intern</h3><span class="org">Imagine Engine Studios · Cape Coral, FL (Remote)</span><p class="desc">Evaluated three processor options for a telecommunications satellite’s control system, yielding 30% more processing power and 5% less ambient heat.</p><div class="tech caps">SolidWorks</div></div><span class="yr">Aug – Dec 2025</span></li>
+    <li class="reveal entry"><span class="no">v.</span><div><h3>Computer Vision Researcher</h3><span class="org">Lehigh University · Bethlehem, PA</span><p class="desc">Refined Python machine-learning workflows for post-disaster UAV analysis, processing 20,000+ aerial and satellite images from 20+ datasets and improving annotation throughput by 70%.</p><div class="tech caps">Python · SegFormer · Mask2Former · Semantic Segmentation</div></div><span class="yr">Aug 2024 – Dec 2025</span></li>
+  </ul>
+  <h4 class="subhead script reveal">Non-Relevant</h4>
+  <ul class="work">
+    <li class="reveal entry"><span class="no">i.</span><div><h3>Resident Assistant (Gryphon)</h3><span class="org">Lehigh University · Bethlehem, PA</span><p class="desc">Mentor 43 students on academic, social and cultural involvement at Lehigh, reducing their likelihood of failing a class by 10%. Mediate complex situations between students, reaching compromises that both sides accept and restoring the community.</p><div class="tech caps">Microsoft Word · PowerPoint · Excel</div></div><span class="yr">Aug 2025 – Present</span></li>
   </ul>
 </section>
 
-<svg class="plant divider" viewBox="0 0 120 30" aria-hidden="true"><path class="stem" pathLength="1" d="M60 26C50 22 30 12 6 10"/><g transform="translate(53.7 23.3) rotate(-201.9)"><path class="leaf" pathLength="1" d="M0 0C3.9 -4 9.4 -3.6 13 0C9.4 3.6 3.9 4 0 0"/></g><g transform="translate(41.9 18.6) rotate(-114.5)"><path class="leaf" pathLength="1" d="M0 0C3.3 -3.4 8 -3.1 11 0C8 3.1 3.3 3.4 0 0"/></g><g transform="translate(27.2 13.8) rotate(-209.9)"><path class="leaf" pathLength="1" d="M0 0C2.7 -2.8 6.6 -2.5 9.1 0C6.6 2.5 2.7 2.8 0 0"/></g><g transform="translate(10.3 10.4) rotate(-127.9)"><path class="leaf" pathLength="1" d="M0 0C2.1 -2.2 5.1 -2 7.2 0C5.1 2 2.1 2.2 0 0"/></g><g transform="translate(6 10) rotate(-175.2)"><path class="leaf" pathLength="1" d="M0 0C2.7 -2.8 6.6 -2.5 9.1 0C6.6 2.5 2.7 2.8 0 0"/></g><path class="stem" pathLength="1" d="M60 26C70 22 90 12 114 10"/><g transform="translate(66.3 23.3) rotate(-68.1)"><path class="leaf" pathLength="1" d="M0 0C3.9 -4 9.4 -3.6 13 0C9.4 3.6 3.9 4 0 0"/></g><g transform="translate(78.1 18.6) rotate(24.5)"><path class="leaf" pathLength="1" d="M0 0C3.3 -3.4 8 -3.1 11 0C8 3.1 3.3 3.4 0 0"/></g><g transform="translate(92.8 13.8) rotate(-60.1)"><path class="leaf" pathLength="1" d="M0 0C2.7 -2.8 6.6 -2.5 9.1 0C6.6 2.5 2.7 2.8 0 0"/></g><g transform="translate(109.7 10.4) rotate(37.9)"><path class="leaf" pathLength="1" d="M0 0C2.1 -2.2 5.1 -2 7.2 0C5.1 2 2.1 2.2 0 0"/></g><g transform="translate(114 10) rotate(-4.8)"><path class="leaf" pathLength="1" d="M0 0C2.7 -2.8 6.6 -2.5 9.1 0C6.6 2.5 2.7 2.8 0 0"/></g></svg>
+<section class="block" id="projects">
+  <div class="label caps reveal">Projects</div>
+  <ul class="work">
+    <li class="reveal entry"><span class="no">i.</span><div><h3>Physical Memory Representation</h3><span class="org">A mechanical view of how programs run</span><p class="desc">Built a custom BF-to-C++ compiler that drives a Turing-machine-like device, mechanically showing program execution and memory state. A servo-based redesign of the bit-flipping mechanism, with two fewer stepper motors, made it 25% more reliable.</p><div class="tech caps">C++ · Raspberry Pi · Arduino · Stepper Motor · Hall Effect Sensor</div></div><span class="yr">Jan 2026 – Present</span></li>
+    <li class="reveal entry"><span class="no">ii.</span><div><h3>BlueSwarm Robotic Fish</h3><span class="org">Senior design · 3-person team</span><p class="desc">Developing firmware for a sub-10 cm untethered robotic fish: a Nano ESP32 drives a magnet-in-coil tail through an H-bridge, commanded from MATLAB over Wi-Fi/UDP. Wrote a command parser and six-state machine with timeout and fault handling in hardware-independent C++, unit-tested under ASan/UBSan.</p><div class="tech caps">C++ · Arduino · MATLAB · Wi-Fi/UDP</div></div><span class="yr">Aug 2026 – Present</span></li>
+  </ul>
+</section>
 
-<section class="block about" id="about">
-  <div class="label caps reveal">About</div>
-  <div class="about-grid">
-  <div>
-  <p class="reveal">A few sentences about who you are and what you care about. Write it the way you'd speak — <em>plainly, and with intention.</em> Less is more.</p>
-  <div class="sig script reveal">Hardhik</div>
-  </div>
-  <svg class="plant potted" viewBox="-90 -205 180 275" aria-hidden="true"><g><path class="stem" pathLength="1" d="M0 -9C-4 -60 -40 -100 -62 -150"/><g transform="translate(-14 -59.4) rotate(-154.4)"><path class="leaf" pathLength="1" d="M0 0C9 -9 21.6 -8.1 30 0C21.6 8.1 9 9 0 0"/><path class="rib" pathLength="1" d="M2.4 0Q15 1.1 24.6 0"/></g><g transform="translate(-24.1 -79.5) rotate(-78.4)"><path class="leaf" pathLength="1" d="M0 0C8 -8 19.2 -7.2 26.6 0C19.2 7.2 8 8 0 0"/><path class="rib" pathLength="1" d="M2.1 0Q13.3 1 21.8 0"/></g><g transform="translate(-35.3 -99.6) rotate(-159.9)"><path class="leaf" pathLength="1" d="M0 0C7 -7 16.7 -6.3 23.2 0C16.7 6.3 7 7 0 0"/><path class="rib" pathLength="1" d="M1.9 0Q11.6 0.8 19.1 0"/></g><g transform="translate(-46.9 -120) rotate(-78.9)"><path class="leaf" pathLength="1" d="M0 0C6 -6 14.3 -5.4 19.9 0C14.3 5.4 6 6 0 0"/><path class="rib" pathLength="1" d="M1.6 0Q9.9 0.7 16.3 0"/></g><g transform="translate(-57.9 -141.1) rotate(-155.7)"><path class="leaf" pathLength="1" d="M0 0C5 -5 11.9 -4.5 16.5 0C11.9 4.5 5 5 0 0"/><path class="rib" pathLength="1" d="M1.3 0Q8.2 0.6 13.5 0"/></g><g transform="translate(-62 -150) rotate(-113.7)"><path class="leaf" pathLength="1" d="M0 0C6.3 -6.3 15.1 -5.7 21 0C15.1 5.7 6.3 6.3 0 0"/><path class="rib" pathLength="1" d="M1.7 0Q10.5 0.8 17.2 0"/></g><path class="stem" pathLength="1" d="M0 -9C2 -70 6 -130 2 -190"/><g transform="translate(2.1 -63.7) rotate(-127.8)"><path class="leaf" pathLength="1" d="M0 0C9.6 -9 23 -8.1 32 0C23 8.1 9.6 9 0 0"/><path class="rib" pathLength="1" d="M2.6 0Q16 1.1 26.2 0"/></g><g transform="translate(2.9 -86.9) rotate(-48.2)"><path class="leaf" pathLength="1" d="M0 0C8.7 -8.2 21 -7.4 29.1 0C21 7.4 8.7 8.2 0 0"/><path class="rib" pathLength="1" d="M2.3 0Q14.6 1 23.9 0"/></g><g transform="translate(3.5 -110) rotate(-128.9)"><path class="leaf" pathLength="1" d="M0 0C7.9 -7.4 18.9 -6.6 26.2 0C18.9 6.6 7.9 7.4 0 0"/><path class="rib" pathLength="1" d="M2.1 0Q13.1 0.9 21.5 0"/></g><g transform="translate(3.7 -133.1) rotate(-49.9)"><path class="leaf" pathLength="1" d="M0 0C7 -6.6 16.8 -5.9 23.4 0C16.8 5.9 7 6.6 0 0"/><path class="rib" pathLength="1" d="M1.9 0Q11.7 0.8 19.2 0"/></g><g transform="translate(3.5 -156.2) rotate(-131.3)"><path class="leaf" pathLength="1" d="M0 0C6.1 -5.8 14.7 -5.2 20.5 0C14.7 5.2 6.1 5.8 0 0"/><path class="rib" pathLength="1" d="M1.6 0Q10.2 0.7 16.8 0"/></g><g transform="translate(2.6 -179.2) rotate(-52.9)"><path class="leaf" pathLength="1" d="M0 0C5.3 -5 12.7 -4.5 17.6 0C12.7 4.5 5.3 5 0 0"/><path class="rib" pathLength="1" d="M1.4 0Q8.8 0.6 14.4 0"/></g><g transform="translate(2 -190) rotate(-93.8)"><path class="leaf" pathLength="1" d="M0 0C6.7 -6.3 16.1 -5.7 22.4 0C16.1 5.7 6.7 6.3 0 0"/><path class="rib" pathLength="1" d="M1.8 0Q11.2 0.8 18.4 0"/></g><path class="stem" pathLength="1" d="M0 -9C6 -50 40 -80 64 -120"/><g transform="translate(18.2 -54.3) rotate(-97.9)"><path class="leaf" pathLength="1" d="M0 0C8.4 -8 20.2 -7.2 28 0C20.2 7.2 8.4 8 0 0"/><path class="rib" pathLength="1" d="M2.2 0Q14 1 23 0"/></g><g transform="translate(31.3 -73.3) rotate(-14)"><path class="leaf" pathLength="1" d="M0 0C7.1 -6.8 17.1 -6.1 23.8 0C17.1 6.1 7.1 6.8 0 0"/><path class="rib" pathLength="1" d="M1.9 0Q11.9 0.8 19.5 0"/></g><g transform="translate(45.5 -92.6) rotate(-93.8)"><path class="leaf" pathLength="1" d="M0 0C5.9 -5.6 14.1 -5 19.6 0C14.1 5 5.9 5.6 0 0"/><path class="rib" pathLength="1" d="M1.6 0Q9.8 0.7 16.1 0"/></g><g transform="translate(59.6 -112.9) rotate(-17.2)"><path class="leaf" pathLength="1" d="M0 0C4.6 -4.4 11.1 -4 15.4 0C11.1 4 4.6 4.4 0 0"/><path class="rib" pathLength="1" d="M1.2 0Q7.7 0.5 12.6 0"/></g><g transform="translate(64 -120) rotate(-59)"><path class="leaf" pathLength="1" d="M0 0C5.9 -5.6 14.1 -5 19.6 0C14.1 5 5.9 5.6 0 0"/><path class="rib" pathLength="1" d="M1.6 0Q9.8 0.7 16.1 0"/></g></g><path class="pot" pathLength="1" d="M-34 0H34L27 58Q26 64 20 64H-20Q-26 64 -27 58Z"/><path class="pot" pathLength="1" d="M-38 0H38V-9H-38Z"/></svg>
+<section class="block" id="hobbies">
+  <div class="label caps reveal">Hobbies</div>
+  <div class="hobbies">
+    <div class="reveal"><h3>First hobby</h3><p>A line on why you love it.</p></div>
+    <div class="reveal"><h3>Second hobby</h3><p>A line on why you love it.</p></div>
+    <div class="reveal"><h3>Third hobby</h3><p>A line on why you love it.</p></div>
   </div>
 </section>
 
 <section class="contact reveal" id="contact">
-  <svg class="plant fern l" viewBox="0 0 120 250" aria-hidden="true"><path class="stem" pathLength="1" d="M60 240C58 170 70 90 52 8"/><g transform="translate(59.8 214.4) rotate(-151.4)"><path class="leaf" pathLength="1" d="M0 0C9 -5 21.6 -4.5 30 0C21.6 4.5 9 5 0 0"/></g><g transform="translate(59.8 214.4) rotate(-27.4)"><path class="leaf" pathLength="1" d="M0 0C9 -5 21.6 -4.5 30 0C21.6 4.5 9 5 0 0"/></g><g transform="translate(60 200.3) rotate(-150.7)"><path class="leaf" pathLength="1" d="M0 0C8.5 -4.8 20.5 -4.3 28.5 0C20.5 4.3 8.5 4.8 0 0"/></g><g transform="translate(60 200.3) rotate(-26.7)"><path class="leaf" pathLength="1" d="M0 0C8.5 -4.8 20.5 -4.3 28.5 0C20.5 4.3 8.5 4.8 0 0"/></g><g transform="translate(60.4 185.9) rotate(-150.3)"><path class="leaf" pathLength="1" d="M0 0C8.1 -4.5 19.4 -4 27 0C19.4 4 8.1 4.5 0 0"/></g><g transform="translate(60.4 185.9) rotate(-26.3)"><path class="leaf" pathLength="1" d="M0 0C8.1 -4.5 19.4 -4 27 0C19.4 4 8.1 4.5 0 0"/></g><g transform="translate(60.9 171.4) rotate(-150.1)"><path class="leaf" pathLength="1" d="M0 0C7.6 -4.2 18.4 -3.8 25.5 0C18.4 3.8 7.6 4.2 0 0"/></g><g transform="translate(60.9 171.4) rotate(-26.1)"><path class="leaf" pathLength="1" d="M0 0C7.6 -4.2 18.4 -3.8 25.5 0C18.4 3.8 7.6 4.2 0 0"/></g><g transform="translate(61.4 156.7) rotate(-150.3)"><path class="leaf" pathLength="1" d="M0 0C7.2 -4 17.3 -3.6 24 0C17.3 3.6 7.2 4 0 0"/></g><g transform="translate(61.4 156.7) rotate(-26.3)"><path class="leaf" pathLength="1" d="M0 0C7.2 -4 17.3 -3.6 24 0C17.3 3.6 7.2 4 0 0"/></g><g transform="translate(61.8 141.8) rotate(-150.7)"><path class="leaf" pathLength="1" d="M0 0C6.8 -3.8 16.2 -3.4 22.5 0C16.2 3.4 6.8 3.8 0 0"/></g><g transform="translate(61.8 141.8) rotate(-26.7)"><path class="leaf" pathLength="1" d="M0 0C6.8 -3.8 16.2 -3.4 22.5 0C16.2 3.4 6.8 3.8 0 0"/></g><g transform="translate(62 126.7) rotate(-151.4)"><path class="leaf" pathLength="1" d="M0 0C6.3 -3.5 15.1 -3.1 21 0C15.1 3.1 6.3 3.5 0 0"/></g><g transform="translate(62 126.7) rotate(-27.4)"><path class="leaf" pathLength="1" d="M0 0C6.3 -3.5 15.1 -3.1 21 0C15.1 3.1 6.3 3.5 0 0"/></g><g transform="translate(62.1 111.5) rotate(-152.3)"><path class="leaf" pathLength="1" d="M0 0C5.8 -3.2 14 -2.9 19.5 0C14 2.9 5.8 3.2 0 0"/></g><g transform="translate(62.1 111.5) rotate(-28.3)"><path class="leaf" pathLength="1" d="M0 0C5.8 -3.2 14 -2.9 19.5 0C14 2.9 5.8 3.2 0 0"/></g><g transform="translate(61.8 96.1) rotate(-153.5)"><path class="leaf" pathLength="1" d="M0 0C5.4 -3 13 -2.7 18 0C13 2.7 5.4 3 0 0"/></g><g transform="translate(61.8 96.1) rotate(-29.5)"><path class="leaf" pathLength="1" d="M0 0C5.4 -3 13 -2.7 18 0C13 2.7 5.4 3 0 0"/></g><g transform="translate(61.3 80.7) rotate(-154.9)"><path class="leaf" pathLength="1" d="M0 0C4.9 -2.7 11.9 -2.5 16.5 0C11.9 2.5 4.9 2.7 0 0"/></g><g transform="translate(61.3 80.7) rotate(-30.9)"><path class="leaf" pathLength="1" d="M0 0C4.9 -2.7 11.9 -2.5 16.5 0C11.9 2.5 4.9 2.7 0 0"/></g><g transform="translate(60.3 65.1) rotate(-156.5)"><path class="leaf" pathLength="1" d="M0 0C4.5 -2.5 10.8 -2.2 15 0C10.8 2.2 4.5 2.5 0 0"/></g><g transform="translate(60.3 65.1) rotate(-32.5)"><path class="leaf" pathLength="1" d="M0 0C4.5 -2.5 10.8 -2.2 15 0C10.8 2.2 4.5 2.5 0 0"/></g><g transform="translate(58.8 49.4) rotate(-158.4)"><path class="leaf" pathLength="1" d="M0 0C4 -2.2 9.7 -2 13.5 0C9.7 2 4 2.2 0 0"/></g><g transform="translate(58.8 49.4) rotate(-34.4)"><path class="leaf" pathLength="1" d="M0 0C4 -2.2 9.7 -2 13.5 0C9.7 2 4 2.2 0 0"/></g><g transform="translate(56.7 33.7) rotate(-160.5)"><path class="leaf" pathLength="1" d="M0 0C3.6 -2 8.6 -1.8 12 0C8.6 1.8 3.6 2 0 0"/></g><g transform="translate(56.7 33.7) rotate(-36.5)"><path class="leaf" pathLength="1" d="M0 0C3.6 -2 8.6 -1.8 12 0C8.6 1.8 3.6 2 0 0"/></g><g transform="translate(54 17.8) rotate(-162.8)"><path class="leaf" pathLength="1" d="M0 0C3.1 -1.7 7.6 -1.6 10.5 0C7.6 1.6 3.1 1.7 0 0"/></g><g transform="translate(54 17.8) rotate(-38.8)"><path class="leaf" pathLength="1" d="M0 0C3.1 -1.7 7.6 -1.6 10.5 0C7.6 1.6 3.1 1.7 0 0"/></g><g transform="translate(52 8) rotate(-102.4)"><path class="leaf" pathLength="1" d="M0 0C3 -3 7.2 -2.7 10 0C7.2 2.7 3 3 0 0"/></g></svg><svg class="plant fern r" viewBox="0 0 120 250" aria-hidden="true"><path class="stem" pathLength="1" d="M60 240C58 170 70 90 52 8"/><g transform="translate(59.8 214.4) rotate(-151.4)"><path class="leaf" pathLength="1" d="M0 0C9 -5 21.6 -4.5 30 0C21.6 4.5 9 5 0 0"/></g><g transform="translate(59.8 214.4) rotate(-27.4)"><path class="leaf" pathLength="1" d="M0 0C9 -5 21.6 -4.5 30 0C21.6 4.5 9 5 0 0"/></g><g transform="translate(60 200.3) rotate(-150.7)"><path class="leaf" pathLength="1" d="M0 0C8.5 -4.8 20.5 -4.3 28.5 0C20.5 4.3 8.5 4.8 0 0"/></g><g transform="translate(60 200.3) rotate(-26.7)"><path class="leaf" pathLength="1" d="M0 0C8.5 -4.8 20.5 -4.3 28.5 0C20.5 4.3 8.5 4.8 0 0"/></g><g transform="translate(60.4 185.9) rotate(-150.3)"><path class="leaf" pathLength="1" d="M0 0C8.1 -4.5 19.4 -4 27 0C19.4 4 8.1 4.5 0 0"/></g><g transform="translate(60.4 185.9) rotate(-26.3)"><path class="leaf" pathLength="1" d="M0 0C8.1 -4.5 19.4 -4 27 0C19.4 4 8.1 4.5 0 0"/></g><g transform="translate(60.9 171.4) rotate(-150.1)"><path class="leaf" pathLength="1" d="M0 0C7.6 -4.2 18.4 -3.8 25.5 0C18.4 3.8 7.6 4.2 0 0"/></g><g transform="translate(60.9 171.4) rotate(-26.1)"><path class="leaf" pathLength="1" d="M0 0C7.6 -4.2 18.4 -3.8 25.5 0C18.4 3.8 7.6 4.2 0 0"/></g><g transform="translate(61.4 156.7) rotate(-150.3)"><path class="leaf" pathLength="1" d="M0 0C7.2 -4 17.3 -3.6 24 0C17.3 3.6 7.2 4 0 0"/></g><g transform="translate(61.4 156.7) rotate(-26.3)"><path class="leaf" pathLength="1" d="M0 0C7.2 -4 17.3 -3.6 24 0C17.3 3.6 7.2 4 0 0"/></g><g transform="translate(61.8 141.8) rotate(-150.7)"><path class="leaf" pathLength="1" d="M0 0C6.8 -3.8 16.2 -3.4 22.5 0C16.2 3.4 6.8 3.8 0 0"/></g><g transform="translate(61.8 141.8) rotate(-26.7)"><path class="leaf" pathLength="1" d="M0 0C6.8 -3.8 16.2 -3.4 22.5 0C16.2 3.4 6.8 3.8 0 0"/></g><g transform="translate(62 126.7) rotate(-151.4)"><path class="leaf" pathLength="1" d="M0 0C6.3 -3.5 15.1 -3.1 21 0C15.1 3.1 6.3 3.5 0 0"/></g><g transform="translate(62 126.7) rotate(-27.4)"><path class="leaf" pathLength="1" d="M0 0C6.3 -3.5 15.1 -3.1 21 0C15.1 3.1 6.3 3.5 0 0"/></g><g transform="translate(62.1 111.5) rotate(-152.3)"><path class="leaf" pathLength="1" d="M0 0C5.8 -3.2 14 -2.9 19.5 0C14 2.9 5.8 3.2 0 0"/></g><g transform="translate(62.1 111.5) rotate(-28.3)"><path class="leaf" pathLength="1" d="M0 0C5.8 -3.2 14 -2.9 19.5 0C14 2.9 5.8 3.2 0 0"/></g><g transform="translate(61.8 96.1) rotate(-153.5)"><path class="leaf" pathLength="1" d="M0 0C5.4 -3 13 -2.7 18 0C13 2.7 5.4 3 0 0"/></g><g transform="translate(61.8 96.1) rotate(-29.5)"><path class="leaf" pathLength="1" d="M0 0C5.4 -3 13 -2.7 18 0C13 2.7 5.4 3 0 0"/></g><g transform="translate(61.3 80.7) rotate(-154.9)"><path class="leaf" pathLength="1" d="M0 0C4.9 -2.7 11.9 -2.5 16.5 0C11.9 2.5 4.9 2.7 0 0"/></g><g transform="translate(61.3 80.7) rotate(-30.9)"><path class="leaf" pathLength="1" d="M0 0C4.9 -2.7 11.9 -2.5 16.5 0C11.9 2.5 4.9 2.7 0 0"/></g><g transform="translate(60.3 65.1) rotate(-156.5)"><path class="leaf" pathLength="1" d="M0 0C4.5 -2.5 10.8 -2.2 15 0C10.8 2.2 4.5 2.5 0 0"/></g><g transform="translate(60.3 65.1) rotate(-32.5)"><path class="leaf" pathLength="1" d="M0 0C4.5 -2.5 10.8 -2.2 15 0C10.8 2.2 4.5 2.5 0 0"/></g><g transform="translate(58.8 49.4) rotate(-158.4)"><path class="leaf" pathLength="1" d="M0 0C4 -2.2 9.7 -2 13.5 0C9.7 2 4 2.2 0 0"/></g><g transform="translate(58.8 49.4) rotate(-34.4)"><path class="leaf" pathLength="1" d="M0 0C4 -2.2 9.7 -2 13.5 0C9.7 2 4 2.2 0 0"/></g><g transform="translate(56.7 33.7) rotate(-160.5)"><path class="leaf" pathLength="1" d="M0 0C3.6 -2 8.6 -1.8 12 0C8.6 1.8 3.6 2 0 0"/></g><g transform="translate(56.7 33.7) rotate(-36.5)"><path class="leaf" pathLength="1" d="M0 0C3.6 -2 8.6 -1.8 12 0C8.6 1.8 3.6 2 0 0"/></g><g transform="translate(54 17.8) rotate(-162.8)"><path class="leaf" pathLength="1" d="M0 0C3.1 -1.7 7.6 -1.6 10.5 0C7.6 1.6 3.1 1.7 0 0"/></g><g transform="translate(54 17.8) rotate(-38.8)"><path class="leaf" pathLength="1" d="M0 0C3.1 -1.7 7.6 -1.6 10.5 0C7.6 1.6 3.1 1.7 0 0"/></g><g transform="translate(52 8) rotate(-102.4)"><path class="leaf" pathLength="1" d="M0 0C3 -3 7.2 -2.7 10 0C7.2 2.7 3 3 0 0"/></g></svg>
   <div class="caps">Correspondence</div>
   <h2 class="script">Say hello</h2>
   <a class="mail" href="mailto:you@example.com">you@example.com</a>
@@ -173,10 +169,6 @@
 <script>
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  const grow=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('grow');grow.unobserve(e.target)}}),{threshold:.3});
-  document.querySelectorAll('.plant:not(.hero-plant):not(#vine)').forEach(el=>grow.observe(el));
-  setTimeout(()=>document.getElementById('vine').classList.add('grow'),500);
-  setTimeout(()=>document.querySelectorAll('.hero-plant').forEach(el=>el.classList.add('grow')),2300);
 </script>
 </body>
 </html>
