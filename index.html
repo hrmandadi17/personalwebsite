@@ -75,7 +75,21 @@
   .gpa .gpa-of{color:var(--soft);font-size:18px}
   .gpa .gpa-note{font-style:italic;color:var(--soft);font-size:17px;margin-left:6px}
   #education .subhead{margin-top:56px;margin-bottom:6px}
-  .cat{margin:34px 0 4px;color:var(--gold);font-size:11px}
+  .drops{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start;margin-top:26px}
+  .drop{border-top:1px solid var(--ink)}
+  .drop summary{list-style:none;cursor:pointer;position:relative;padding:20px 34px 22px 0;display:block;border-bottom:1px solid var(--line)}
+  .drop summary::-webkit-details-marker{display:none}
+  .drop summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:28px;font-weight:300;color:var(--soft);transition:transform .35s ease,color .3s}
+  .drop[open] summary::after{transform:rotate(45deg);color:var(--gold)}
+  .drop summary:hover::after{color:var(--ink)}
+  .drop .cat{display:block;color:var(--gold);font-size:10.5px;letter-spacing:.24em;white-space:nowrap;margin:0}
+  .drop .cap{display:block;font-family:"Instrument Serif","Cormorant Garamond",Georgia,serif;font-style:italic;font-size:23px;line-height:1.25;margin-top:8px;color:var(--ink);min-height:2.5em}
+  .drop .count{display:block;font-size:10px;margin-top:10px}
+  .drop .courses{grid-template-columns:1fr;gap:0;margin-top:0!important}
+  .drop[open] .courses{animation:dropIn .45s ease}
+  @keyframes dropIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  .drop .course{padding:16px 0 12px}
+  .drop .course:first-child{border-top:0}
   .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 32px}
   .course{border-top:1px solid var(--line);padding:18px 0 14px}
   .course h4{font-weight:400;font-size:21px;line-height:1.25}
@@ -101,12 +115,14 @@
   .reveal{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}
   .reveal.in{opacity:1;transform:none}
 
-  @media(max-width:900px) and (min-width:641px){.courses{grid-template-columns:1fr 1fr}}
+  @media(max-width:900px) and (min-width:641px){.courses{grid-template-columns:1fr 1fr}.drops{grid-template-columns:1fr;gap:18px}.drop .cap{min-height:0}.drop .courses{grid-template-columns:1fr 1fr;gap:0 28px}}
   @media(max-width:640px){
     nav{flex-direction:column;gap:18px;padding:28px 20px}
     nav ul{gap:14px 20px;flex-wrap:wrap;justify-content:center;font-size:11px;letter-spacing:.22em}
     .hobbies{grid-template-columns:1fr;gap:26px}
     .courses{grid-template-columns:1fr}
+    .drops{grid-template-columns:1fr;gap:18px}
+    .drop .cap{min-height:0}
     .school{flex-direction:column;gap:6px}
     .hobbies > div{border-left:0;padding:0}
     .work a{grid-template-columns:40px 1fr}
@@ -159,46 +175,54 @@
 
   <!-- EDIT: replace each "write a sentence here" with what you learned; copy an <li> to add more bullets -->
   <h4 class="subhead script reveal">Coursework</h4>
-  <div class="cat caps reveal">Fundamentals</div>
-  <div class="courses">
-      <div class="course reveal"><h4>Calculus I</h4><span class="cmeta">MATH 021 · AP Credit</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Calculus II</h4><span class="cmeta">MATH 022 · Fall 2023</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Calculus III</h4><span class="cmeta">MATH 023 · Spring 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Linear Methods</h4><span class="cmeta">MATH 205 · Spring 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Probability and Statistics</h4><span class="cmeta">MATH 231 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Computational Methods</h4><span class="cmeta">MAT 020 · Fall 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Introduction to Engineering Practice</h4><span class="cmeta">ENGR 005 · Fall 2023</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Applied Engineering Computer Methods</h4><span class="cmeta">ENGR 010 · Fall 2023</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Introductory Physics I</h4><span class="cmeta">PHY 011 · Fall 2023</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Introductory Physics Lab I</h4><span class="cmeta">PHY 012 · Fall 2023</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Introductory Physics II</h4><span class="cmeta">PHY 021 · Spring 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Introductory Physics Lab II</h4><span class="cmeta">PHY 022 · Fall 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Introduction to Chemical Principles</h4><span class="cmeta">CHM 030 · Spring 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-  </div>
-  <div class="cat caps reveal">Computer Science</div>
-  <div class="courses">
-      <div class="course reveal"><h4>Introduction to Programming</h4><span class="cmeta">CSE 007 · AP Credit</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Programming &amp; Data Structures</h4><span class="cmeta">CSE 017 · Spring 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Systems Software</h4><span class="cmeta">CSE 109 · Fall 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Software Engineering</h4><span class="cmeta">CSE 216 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Operating System Design</h4><span class="cmeta">CSE 303 · Fall 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Programming Languages</h4><span class="cmeta">CSE 262 · Fall 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Compiler Design</h4><span class="cmeta">CSE 302 · Spring 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Foundations of Discrete Structures &amp; Algorithms</h4><span class="cmeta">CSE 140 · Spring 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Introduction to Mobile Robotics</h4><span class="cmeta">CSE 360 · Fall 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-  </div>
-  <div class="cat caps reveal">Electrical Engineering</div>
-  <div class="courses">
-      <div class="course reveal"><h4>Introduction to Computer Engineering</h4><span class="cmeta">ECE 033 · Fall 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Principles of Electrical Engineering</h4><span class="cmeta">ECE 081 · Fall 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Electronic Circuits</h4><span class="cmeta">ECE 123 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Signals and Systems</h4><span class="cmeta">ECE 108 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Computer Architecture</h4><span class="cmeta">ECE 201 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Digital System Design</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>FPGA Laboratory</h4><span class="cmeta">ECE 128 · Fall 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Microcontroller Laboratory</h4><span class="cmeta">ECE 132 · Spring 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Senior Lab I</h4><span class="cmeta">ECE 257 · Fall 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-      <div class="course reveal"><h4>Senior Lab II</h4><span class="cmeta">ECE 258 · Spring 2027</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+  <div class="drops reveal">
+    <details class="drop">
+      <summary><span class="cat caps">Fundamentals</span><span class="cap">We all have to start somewhere, right?</span><span class="count caps">13 courses</span></summary>
+      <div class="courses">
+        <div class="course"><h4>Calculus I</h4><span class="cmeta">MATH 021 · AP Credit</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Calculus II</h4><span class="cmeta">MATH 022 · Fall 2023</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Calculus III</h4><span class="cmeta">MATH 023 · Spring 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Linear Methods</h4><span class="cmeta">MATH 205 · Spring 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Probability and Statistics</h4><span class="cmeta">MATH 231 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Computational Methods</h4><span class="cmeta">MAT 020 · Fall 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Introduction to Engineering Practice</h4><span class="cmeta">ENGR 005 · Fall 2023</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Applied Engineering Computer Methods</h4><span class="cmeta">ENGR 010 · Fall 2023</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Introductory Physics I</h4><span class="cmeta">PHY 011 · Fall 2023</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Introductory Physics Lab I</h4><span class="cmeta">PHY 012 · Fall 2023</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Introductory Physics II</h4><span class="cmeta">PHY 021 · Spring 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Introductory Physics Lab II</h4><span class="cmeta">PHY 022 · Fall 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Introduction to Chemical Principles</h4><span class="cmeta">CHM 030 · Spring 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+      </div>
+    </details>
+    <details class="drop">
+      <summary><span class="cat caps">Computer Science</span><span class="cap">I &lt;3 coding</span><span class="count caps">9 courses</span></summary>
+      <div class="courses">
+        <div class="course"><h4>Introduction to Programming</h4><span class="cmeta">CSE 007 · AP Credit</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Programming &amp; Data Structures</h4><span class="cmeta">CSE 017 · Spring 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Systems Software</h4><span class="cmeta">CSE 109 · Fall 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Software Engineering</h4><span class="cmeta">CSE 216 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Operating System Design</h4><span class="cmeta">CSE 303 · Fall 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Programming Languages</h4><span class="cmeta">CSE 262 · Fall 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Compiler Design</h4><span class="cmeta">CSE 302 · Spring 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Foundations of Discrete Structures &amp; Algorithms</h4><span class="cmeta">CSE 140 · Spring 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Introduction to Mobile Robotics</h4><span class="cmeta">CSE 360 · Fall 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+      </div>
+    </details>
+    <details class="drop">
+      <summary><span class="cat caps">Electrical Engineering</span><span class="cap">Hardware is hard</span><span class="count caps">10 courses</span></summary>
+      <div class="courses">
+        <div class="course"><h4>Introduction to Computer Engineering</h4><span class="cmeta">ECE 033 · Fall 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Principles of Electrical Engineering</h4><span class="cmeta">ECE 081 · Fall 2024</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Electronic Circuits</h4><span class="cmeta">ECE 123 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Signals and Systems</h4><span class="cmeta">ECE 108 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Computer Architecture</h4><span class="cmeta">ECE 201 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Digital System Design</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>FPGA Laboratory</h4><span class="cmeta">ECE 128 · Fall 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Microcontroller Laboratory</h4><span class="cmeta">ECE 132 · Spring 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Senior Lab I</h4><span class="cmeta">ECE 257 · Fall 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Senior Lab II</h4><span class="cmeta">ECE 258 · Spring 2027</span><ul><li>What I learned: write a sentence here.</li></ul></div>
+      </div>
+    </details>
   </div>
 
 </section>
