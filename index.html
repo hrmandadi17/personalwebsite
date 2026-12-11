@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hardhik Mandadi</title>
+<title>Hardhik Mandadi · Computer Engineering</title>
+<meta name="description" content="Hardhik Mandadi is a Computer Engineering student at Lehigh University. Explore his education, experience, projects and hobbies.">
+<meta name="author" content="Hardhik Mandadi">
+<meta name="theme-color" content="#faf8f4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hardhik Mandadi · Computer Engineering">
+<meta property="og:description" content="Hardhik Mandadi is a Computer Engineering student at Lehigh University. Explore his education, experience, projects and hobbies.">
+<meta property="og:url" content="https://hrmandadi17.github.io/personalwebsite/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf8f4'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23a8874f' stroke-width='2'/%3E%3Ctext x='33' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' text-anchor='middle' fill='%231c1b19'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/300.css">
@@ -102,6 +111,7 @@
   .course h4{font-weight:400;font-size:21px;line-height:1.25}
   .course .cmeta{display:block;font-size:14px;font-style:italic;color:var(--soft);margin-top:2px}
   .course ul{list-style:none;margin-top:8px}
+  .course ul{display:none} /* "What I learned" bullets hidden for now: delete this line to show them */
   .course li{position:relative;padding-left:16px;font-size:16px;line-height:1.5;color:#6b665e;font-style:italic}
   .course li::before{content:"–";position:absolute;left:0;color:var(--gold);font-style:normal}
   #experience{padding-top:20px}
@@ -155,7 +165,9 @@
 </nav>
 
 <header class="hero">
-  <!-- EDIT: to add a photo, put <img src="photos/your-photo.jpg" alt="describe it"> inside a <figure class="orb"> (you can delete its "Photo" label) -->
+  <!-- ORBITING PHOTO WHEEL (turned off). To turn it back on, delete this comment's opening and closing lines,
+       and the two "ORBIT" comment lines around the script near the bottom of the file.
+       To add a photo, put <img src="photos/your-photo.jpg" alt="describe it"> inside a <figure class="orb">.
   <div class="orbit" aria-hidden="true">
     <figure class="orb"><span class="ph caps">Photo 1</span></figure>
     <figure class="orb"><span class="ph caps">Photo 2</span></figure>
@@ -164,6 +176,7 @@
     <figure class="orb"><span class="ph caps">Photo 5</span></figure>
     <figure class="orb"><span class="ph caps">Photo 6</span></figure>
   </div>
+  END OF ORBITING PHOTO WHEEL -->
   <div class="hero-text">
     <h1 class="script">Hi, I’m Hardhik.</h1>
     <div class="rule"></div>
@@ -185,7 +198,6 @@
   </div>
   <div class="gpa reveal">
     <span class="caps">GPA</span>
-    <!-- EDIT: replace 0.00 with your GPA -->
     <span class="gpa-num script">3.30</span><span class="gpa-of">/ 4.00</span>
     <span class="gpa-note">(could be better; could also be worse)</span>
   </div>
@@ -233,7 +245,7 @@
         <div class="course"><h4>Electronic Circuits</h4><span class="cmeta">ECE 123 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
         <div class="course"><h4>Signals and Systems</h4><span class="cmeta">ECE 108 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
         <div class="course"><h4>Computer Architecture</h4><span class="cmeta">ECE 201 · Spring 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
-        <div class="course"><h4>Digital System Design</h4><ul><li>What I learned: write a sentence here.</li></ul></div>
+        <div class="course"><h4>Digital System Design</h4><span class="cmeta">ECE 319 · Fall 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
         <div class="course"><h4>FPGA Laboratory</h4><span class="cmeta">ECE 128 · Fall 2025</span><ul><li>What I learned: write a sentence here.</li></ul></div>
         <div class="course"><h4>Microcontroller Laboratory</h4><span class="cmeta">ECE 132 · Spring 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
         <div class="course"><h4>Senior Lab I</h4><span class="cmeta">ECE 257 · Fall 2026</span><ul><li>What I learned: write a sentence here.</li></ul></div>
@@ -245,7 +257,7 @@
 </section>
 
 <section class="block" id="experience">
-  <p class="lead-note script reveal">Still not convinced? Here's some more qualifications:</p>
+  <p class="lead-note script reveal">Still not convinced? Here are some more qualifications:</p>
   <div class="label caps reveal">Experience</div>
   <h4 class="subhead script reveal">Relevant</h4>
   <ul class="work">
@@ -269,33 +281,33 @@
     <li class="reveal entry"><span class="no">ii.</span><div><h3>BlueSwarm Robotic Fish</h3><span class="org">Senior design · 3-person team</span><p class="desc">Developing firmware for a sub-10 cm untethered robotic fish: a Nano ESP32 drives a magnet-in-coil tail through an H-bridge, commanded from MATLAB over Wi-Fi/UDP. Wrote a command parser and six-state machine with timeout and fault handling in hardware-independent C++, unit-tested under ASan/UBSan.</p><div class="tech caps">C++ · Arduino · MATLAB · Wi-Fi/UDP</div></div><span class="yr">Aug 2026 – Present</span></li>
   </ul>
   <h4 class="subhead script reveal">Past</h4>
-  <!-- EDIT: replace this placeholder with a finished project; copy the <li> to add more -->
   <ul class="work">
-    <li class="reveal entry"><span class="no">i.</span><div><h3>Project Name</h3><span class="org">Short tagline</span><p class="desc">A sentence or two on what you built, how, and what came of it.</p><div class="tech caps">Tools · Languages · Hardware</div></div><span class="yr">Month Year – Month Year</span></li>
+    <li class="reveal entry"><span class="no">i.</span><div><h3>FoundationFirst</h3><span class="org">Lehigh HacksForJustice · built with Kerrick</span><p class="desc">Built a website that connects homeless and dehomed Americans with resources. Handled frontend development in React and Tailwind CSS and backend development with Supabase, and integrated Google Gemini and the Google Maps Autocomplete API for a better user experience.</p><div class="tech caps">React.js · Tailwind CSS · Supabase · Google Gemini · Google Maps API</div></div><span class="yr"></span></li>
   </ul>
 </section>
 
 <section class="block" id="hobbies">
   <div class="label caps reveal">Hobbies</div>
   <div class="hobbies">
-    <div class="reveal"><h3>First hobby</h3><p>A line on why you love it.</p></div>
-    <div class="reveal"><h3>Second hobby</h3><p>A line on why you love it.</p></div>
-    <div class="reveal"><h3>Third hobby</h3><p>A line on why you love it.</p></div>
+    <div class="reveal"><h3>Automotive Work</h3><p>It brings every discipline together: computer science, electrical engineering, mechanical engineering and more. It takes a keen eye for detail and a lot of patience, and it keeps those skills sharp for my career.</p></div>
+    <div class="reveal"><h3>Cooking</h3><p>It takes careful attention to detail and patience, and there’s nothing more rewarding than making a well-crafted meal to share with others.</p></div>
+    <div class="reveal"><h3>Painting</h3><p>Creative expression is an amazing thing to have, and I love painting in all its forms. Airbrushing, automotive painting and canvas painting are the ones I do most.</p></div>
   </div>
 </section>
 
 <section class="contact reveal" id="contact">
   <div class="caps">Correspondence</div>
   <h2 class="script">Say hello</h2>
-  <a class="mail" href="mailto:you@example.com">you@example.com</a>
+  <a class="mail" href="mailto:hrmandadi17@gmail.com">hrmandadi17@gmail.com</a>
   <div class="links caps">
-    <a href="#">GitHub</a><a href="#">LinkedIn</a><a href="#">Résumé</a>
+    <a href="https://github.com/hrmandadi17" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/hardhikmandadi" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </section>
 
 <footer class="caps">© MMXXVI · Hardhik Mandadi</footer>
 
 <script>
+  /* ORBIT (turned off) — remove this line and the matching END ORBIT line to turn it back on
   // slow orbit of photo placeholders around the greeting
   (function(){
     const hero=document.querySelector('.hero'), orbs=[...document.querySelectorAll('.orb')];
@@ -321,6 +333,7 @@
     size(); addEventListener('resize',size);
     requestAnimationFrame(place);
   })();
+  END ORBIT */
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
