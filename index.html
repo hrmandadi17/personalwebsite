@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400-italic.css">
 <style>
-  :root{--ivory:#faf8f4;--ink:#1c1b19;--soft:#8b867d;--line:#e4dfd6;--gold:#a8874f}
+  :root{--gold-text:#83663a;--ivory:#faf8f4;--ink:#1c1b19;--soft:#736e66;--line:#e4dfd6;--gold:#a8874f}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:var(--ivory);color:var(--ink);
@@ -31,7 +31,7 @@
   nav{max-width:1040px;margin:0 auto;padding:36px 32px;display:flex;justify-content:center;align-items:center;position:relative;z-index:2}
   nav ul{display:flex;gap:48px;list-style:none;font-size:15px;flex-wrap:wrap;justify-content:center}
   nav{padding-top:44px;padding-bottom:44px}
-  nav ul.caps{font-size:15px;letter-spacing:.3em;color:#7f7a71}
+  nav ul.caps{font-size:15px;letter-spacing:.3em;color:#6f6a62}
   nav ul a{position:relative}
   nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--ink);transition:right .4s ease}
   nav ul a:hover::after{right:0}
@@ -100,7 +100,7 @@
   .drop summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:28px;font-weight:300;color:var(--soft);transition:transform .35s ease,color .3s}
   .drop[open] summary::after{transform:rotate(45deg);color:var(--gold)}
   .drop summary:hover::after{color:var(--ink)}
-  .drop .cat{display:block;color:var(--gold);font-size:10.5px;letter-spacing:.24em;white-space:nowrap;margin:0}
+  .drop .cat{display:block;color:var(--gold-text);font-size:10.5px;letter-spacing:.24em;white-space:nowrap;margin:0}
   .drop .cap{display:block;font-family:"Instrument Serif","Cormorant Garamond",Georgia,serif;font-style:italic;font-size:23px;line-height:1.25;margin-top:8px;color:var(--ink);min-height:2.5em}
   .drop .count{display:block;font-size:10px;margin-top:10px}
   .drop .courses{grid-template-columns:1fr;gap:0;margin-top:0!important}
@@ -118,14 +118,14 @@
   .course li::before{content:"–";position:absolute;left:0;color:var(--gold);font-style:normal}
   #experience{padding-top:20px}
   .about p{font-size:clamp(24px,3vw,30px);line-height:1.55}
-  .about p em{color:var(--gold)}
+  .about p em{color:var(--gold-text)}
   .sig{font-size:clamp(22px,2.4vw,28px);margin-top:34px;line-height:1.35;color:#4a463f;max-width:640px}
 
   .contact{text-align:center;padding:140px 32px 120px}
   .contact h2{font-size:clamp(30px,4.2vw,48px);font-weight:400;line-height:1.2;max-width:760px;margin:0 auto}
   .contact .caps:first-of-type{margin-bottom:14px}
   .contact a.mail{display:inline-block;margin-top:24px;font-size:24px;font-style:italic;border-bottom:1px solid var(--soft);padding-bottom:2px;transition:color .3s,border-color .3s}
-  .contact a.mail:hover{color:var(--gold);border-color:var(--gold)}
+  .contact a.mail:hover{color:var(--gold-text);border-color:var(--gold)}
   .links{margin-top:40px;display:flex;justify-content:center;gap:36px}
   .links a:hover{color:var(--ink)}
 
@@ -141,16 +141,16 @@
   .rail-left{left:clamp(24px,3.2vw,56px)}
   .rail-left ol{list-style:none;position:relative;padding-left:18px}
   .rail-left ol::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
-  .rail-left .bar{position:absolute;left:0;top:4px;width:1px;height:0;background:var(--gold);transition:height .25s linear}
+  .rail-left ol::after{content:"";position:absolute;left:0;top:4px;width:1px;height:calc((100% - 8px) * var(--p,0));background:var(--gold);transition:height .25s linear}
   .rail-left li{margin:16px 0}
-  .rail-left a{display:flex;gap:12px;align-items:baseline;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#a8a297;transition:color .35s}
+  .rail-left a{display:flex;gap:12px;align-items:baseline;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--soft);transition:color .35s}
   .rail-left a i{font-style:italic;letter-spacing:0;text-transform:none;font-size:13px;min-width:22px;color:inherit;font-family:"Cormorant Garamond",Georgia,serif}
   .rail-left a:hover{color:var(--ink)}
   .rail-left a.active{color:var(--ink)}
-  .rail-left a.active i{color:var(--gold)}
+  .rail-left a.active i{color:var(--gold-text)}
   .rail-right{right:clamp(24px,3.2vw,56px);display:none;flex-direction:column;align-items:center;gap:18px}
   .rail-right::before,.rail-right::after{content:"";width:1px;height:70px;background:var(--line)}
-  .rail-right span{writing-mode:vertical-rl;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#a8a297;white-space:nowrap}
+  .rail-right span{writing-mode:vertical-rl;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
   .rail-right span b{font-weight:400;color:var(--gold)}
   @media(min-width:1240px){.rail-left{display:block}.rail-right{display:flex}}
   @media(prefers-reduced-motion:reduce){.rail{transition:none}}
@@ -179,7 +179,6 @@
 
 <aside class="rail rail-left" aria-label="Section index">
   <ol>
-    <span class="bar"></span>
     <li><a href="#about"><i>i.</i>About Me</a></li>
     <li><a href="#education"><i>ii.</i>Education</a></li>
     <li><a href="#experience"><i>iii.</i>Experience</a></li>
@@ -229,7 +228,7 @@
 </section>
 
 <section class="block" id="education">
-  <p class="lead-note script reveal">Since you're reading this, you must be here for a reason. Let me show you why I'm qualified:</p>
+  <p class="lead-note script reveal">Since you’re reading this, you must be here for a reason. Let me show you why I’m qualified:</p>
   <div class="label caps reveal">Education</div>
   <div class="school reveal">
     <div><h3>Lehigh University</h3><span class="org">B.S. in Computer Engineering · Bethlehem, PA</span></div>
@@ -306,9 +305,10 @@
     <li class="reveal entry"><span class="no">iv.</span><div><h3>Optical Engineering Intern</h3><span class="org">Imagine Engine Studios · Cape Coral, FL (Remote)</span><p class="desc">Evaluated three processor options for a telecommunications satellite’s control system, yielding 30% more processing power and 5% less ambient heat.</p><div class="tech caps">SolidWorks</div></div><span class="yr">Aug – Dec 2025</span></li>
     <li class="reveal entry"><span class="no">v.</span><div><h3>Computer Vision Researcher</h3><span class="org">Lehigh University · Bethlehem, PA</span><p class="desc">Refined Python machine-learning workflows for post-disaster UAV analysis, processing 20,000+ aerial and satellite images from 20+ datasets and improving annotation throughput by 70%.</p><div class="tech caps">Python · SegFormer · Mask2Former · Semantic Segmentation</div></div><span class="yr">Aug 2024 – Dec 2025</span></li>
   </ul>
-  <h4 class="subhead script reveal">Non-Relevant</h4>
+  <h4 class="subhead script reveal">Leadership</h4>
   <ul class="work">
-    <li class="reveal entry"><span class="no">i.</span><div><h3>Resident Assistant (Gryphon)</h3><span class="org">Lehigh University · Bethlehem, PA</span><p class="desc">Mentor 43 students on academic, social and cultural involvement at Lehigh, reducing their likelihood of failing a class by 10%. Mediate complex situations between students, reaching compromises that both sides accept and restoring the community.</p><div class="tech caps">Microsoft Word · PowerPoint · Excel</div></div><span class="yr">Aug 2025 – Present</span></li>
+    <li class="reveal entry"><span class="no">i.</span><div><h3>Vice President &amp; Treasurer</h3><span class="org">Humanoid Robotics Club, Lehigh University · Bethlehem, PA</span><p class="desc">Lead a three-person team, with faculty and multi-department support, running robotics simulations in Isaac Sim and MuJoCo. Hosted three technical workshops on embedded systems, growing club membership by 150%.</p><div class="tech caps">Isaac Sim · MuJoCo · Embedded Systems</div></div><span class="yr">Oct 2025 – Present</span></li>
+    <li class="reveal entry"><span class="no">ii.</span><div><h3>Resident Assistant (Gryphon)</h3><span class="org">Lehigh University · Bethlehem, PA</span><p class="desc">Mentor 43 students on academic, social and cultural involvement at Lehigh, reducing their likelihood of failing a class by 10%. Mediate complex situations between students, reaching compromises that both sides accept and restoring the community.</p><div class="tech caps">Microsoft Word · PowerPoint · Excel</div></div><span class="yr">Aug 2025 – Present</span></li>
   </ul>
 </section>
 
@@ -316,13 +316,13 @@
   <div class="label caps reveal">Projects</div>
   <h4 class="subhead script reveal">Current</h4>
   <ul class="work">
-    <li class="reveal entry"><span class="no">i.</span><div><h3>Midas</h3><span class="org">A supernumerary robotic arm for automotive work</span><p class="desc">A robotic arm with three degrees of freedom, designed to work as an extra limb during automotive work. The prototype uses NEMA 17 stepper motors, a PETG frame and an Arduino Uno R3. I’m currently building the CAD model and integrating the stepper motors with the Arduino. The long-term goal is for Midas to act on voice commands, such as moving or picking up objects, and to find and retrieve objects using computer vision.</p><div class="tech caps">CAD · Arduino Uno R3 · NEMA 17 Stepper Motors · PETG · Voice Control · Computer Vision</div></div><span class="yr">Nov 2026 – Present</span></li>
+    <li class="reveal entry"><span class="no">i.</span><div><h3>Midas</h3><span class="org">A supernumerary robotic arm for automotive work</span><p class="desc">A robotic arm with three degrees of freedom, designed to work as an extra limb during automotive work. The prototype uses NEMA 17 stepper motors, a PETG frame and an Arduino Uno R3. I’m currently building the CAD model and integrating the stepper motors with the Arduino. The long-term goal is for Midas to act on voice commands, such as moving or picking up objects, and to find and retrieve objects using computer vision.</p><div class="tech caps">CAD · Arduino Uno R3 · NEMA 17 Stepper Motors · PETG</div></div><span class="yr">Nov 2026 – Present</span></li>
     <li class="reveal entry"><span class="no">ii.</span><div><h3>BlueSwarm Robotic Fish</h3><span class="org">Senior design · 3-person team</span><p class="desc">Developing firmware for a sub-10 cm untethered robotic fish: a Nano ESP32 drives a magnet-in-coil tail through an H-bridge, commanded from MATLAB over Wi-Fi/UDP. Wrote a command parser and six-state machine with timeout and fault handling in hardware-independent C++, unit-tested under ASan/UBSan.</p><div class="tech caps">C++ · Arduino · MATLAB · Wi-Fi/UDP</div></div><span class="yr">Aug 2026 – Present</span></li>
     <li class="reveal entry"><span class="no">iii.</span><div><h3>Physical Memory Representation</h3><span class="org">A mechanical view of how programs run</span><p class="desc">Built a custom BF-to-C++ compiler that drives a Turing-machine-like device, mechanically showing program execution and memory state. A servo-based redesign of the bit-flipping mechanism, with two fewer stepper motors, made it 25% more reliable.</p><div class="tech caps">C++ · Raspberry Pi · Arduino · Stepper Motor · Hall Effect Sensor</div></div><span class="yr">Jan 2026 – Present</span></li>
   </ul>
   <h4 class="subhead script reveal">Past</h4>
   <ul class="work">
-    <li class="reveal entry"><span class="no">i.</span><div><h3>FoundationFirst</h3><span class="org">Lehigh HacksForJustice</span><p class="desc">Built a website that connects homeless and dehomed Americans with resources. Handled frontend development in React and Tailwind CSS and backend development with Supabase, and integrated Google Gemini and the Google Maps Autocomplete API for a better user experience.</p><div class="tech caps">React.js · Tailwind CSS · Supabase · Google Gemini · Google Maps API</div></div><span class="yr"></span></li>
+    <li class="reveal entry"><span class="no">i.</span><div><h3>FoundationFirst</h3><span class="org">Lehigh HacksForJustice</span><p class="desc">Built a website that connects homeless and dehomed Americans with resources. Handled frontend development in React and Tailwind CSS and backend development with Supabase, and integrated Google Gemini and the Google Maps Autocomplete API for a better user experience.</p><div class="tech caps">React.js · Tailwind CSS · Supabase · Google Gemini · Google Maps API</div></div><span class="yr">Fall 2024</span></li>
   </ul>
 </section>
 
@@ -350,7 +350,7 @@
   // side rails: fade in after the greeting, highlight the current section, track scroll progress
   (function(){
     const rails=document.querySelectorAll('.rail'), hero=document.querySelector('.hero');
-    const links=[...document.querySelectorAll('.rail-left a')], bar=document.querySelector('.rail-left .bar');
+    const links=[...document.querySelectorAll('.rail-left a')];
     const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
     const list=document.querySelector('.rail-left ol');
     function update(){
@@ -361,7 +361,7 @@
       if(innerHeight+y>=document.documentElement.scrollHeight-4) cur=secs.length-1;
       links.forEach((a,i)=>a.classList.toggle('active',i===cur));
       const max=document.documentElement.scrollHeight-vh, p=max>0?Math.min(1,y/max):0;
-      bar.style.height=((list.offsetHeight-8)*p)+'px';
+      list.style.setProperty('--p',p.toFixed(4));
     }
     addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
   })();
