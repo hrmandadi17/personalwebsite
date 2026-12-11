@@ -12,7 +12,7 @@
 <meta property="og:description" content="Hardhik Mandadi is a Computer Engineering student at Lehigh University. Explore his education, experience, projects and hobbies.">
 <meta property="og:url" content="https://hrmandadi17.github.io/personalwebsite/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf8f4'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23a8874f' stroke-width='2'/%3E%3Ctext x='33' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' text-anchor='middle' fill='%231c1b19'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf8f4'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23a8874f' stroke-width='2'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='29' letter-spacing='-1' text-anchor='middle' fill='%231c1b19'%3EHM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/300.css">
@@ -29,7 +29,9 @@
   .caps{font-size:12px;letter-spacing:.32em;text-transform:uppercase;font-weight:400;color:var(--soft)}
 
   nav{max-width:1040px;margin:0 auto;padding:36px 32px;display:flex;justify-content:center;align-items:center;position:relative;z-index:2}
-  nav ul{display:flex;gap:40px;list-style:none}
+  nav ul{display:flex;gap:48px;list-style:none;font-size:15px;flex-wrap:wrap;justify-content:center}
+  nav{padding-top:44px;padding-bottom:44px}
+  nav ul.caps{font-size:15px;letter-spacing:.3em;color:#7f7a71}
   nav ul a{position:relative}
   nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--ink);transition:right .4s ease}
   nav ul a:hover::after{right:0}
@@ -153,10 +155,12 @@
   @media(min-width:1240px){.rail-left{display:block}.rail-right{display:flex}}
   @media(prefers-reduced-motion:reduce){.rail{transition:none}}
   @media(max-width:900px) and (min-width:641px){.courses{grid-template-columns:1fr 1fr}.drops{grid-template-columns:1fr;gap:18px}.drop .cap{min-height:0}.drop .courses{grid-template-columns:1fr 1fr;gap:0 28px}}
+  @media(max-width:1000px) and (min-width:641px){nav ul{gap:16px 30px}nav ul.caps{font-size:13px}}
   @media(max-width:640px){
     .orb{width:68px;height:88px}.orb .ph{font-size:7px;margin-bottom:10px}
     nav{flex-direction:column;gap:18px;padding:28px 20px}
     nav ul{gap:14px 20px;flex-wrap:wrap;justify-content:center;font-size:11px;letter-spacing:.22em}
+    nav ul.caps{font-size:12px;letter-spacing:.24em}
     .hobbies{grid-template-columns:1fr;gap:26px}
     .courses{grid-template-columns:1fr}
     .drops{grid-template-columns:1fr;gap:18px}
@@ -215,7 +219,7 @@
   <div class="hero-text">
     <h1 class="script">Hi, I’m Hardhik.</h1>
     <div class="rule"></div>
-    <p>Student, maker, &amp; enthusiast.</p>
+    <p>Walk (virtually) with me for a bit, will you?</p>
   </div>
 </header>
 
@@ -314,10 +318,11 @@
   <ul class="work">
     <li class="reveal entry"><span class="no">i.</span><div><h3>Physical Memory Representation</h3><span class="org">A mechanical view of how programs run</span><p class="desc">Built a custom BF-to-C++ compiler that drives a Turing-machine-like device, mechanically showing program execution and memory state. A servo-based redesign of the bit-flipping mechanism, with two fewer stepper motors, made it 25% more reliable.</p><div class="tech caps">C++ · Raspberry Pi · Arduino · Stepper Motor · Hall Effect Sensor</div></div><span class="yr">Jan 2026 – Present</span></li>
     <li class="reveal entry"><span class="no">ii.</span><div><h3>BlueSwarm Robotic Fish</h3><span class="org">Senior design · 3-person team</span><p class="desc">Developing firmware for a sub-10 cm untethered robotic fish: a Nano ESP32 drives a magnet-in-coil tail through an H-bridge, commanded from MATLAB over Wi-Fi/UDP. Wrote a command parser and six-state machine with timeout and fault handling in hardware-independent C++, unit-tested under ASan/UBSan.</p><div class="tech caps">C++ · Arduino · MATLAB · Wi-Fi/UDP</div></div><span class="yr">Aug 2026 – Present</span></li>
+    <li class="reveal entry"><span class="no">iii.</span><div><h3>Midas</h3><span class="org">A supernumerary robotic arm for automotive work</span><p class="desc">A robotic arm with three degrees of freedom, designed to work as an extra limb during automotive work. The prototype uses NEMA 17 stepper motors, a PETG frame and an Arduino Uno R3. I’m currently building the CAD model and integrating the stepper motors with the Arduino. The long-term goal is for Midas to act on voice commands, such as moving or picking up objects, and to find and retrieve objects using computer vision.</p><div class="tech caps">CAD · Arduino Uno R3 · NEMA 17 Stepper Motors · PETG · Voice Control · Computer Vision</div></div><span class="yr">In Progress</span></li>
   </ul>
   <h4 class="subhead script reveal">Past</h4>
   <ul class="work">
-    <li class="reveal entry"><span class="no">i.</span><div><h3>FoundationFirst</h3><span class="org">Lehigh HacksForJustice · built with Kerrick</span><p class="desc">Built a website that connects homeless and dehomed Americans with resources. Handled frontend development in React and Tailwind CSS and backend development with Supabase, and integrated Google Gemini and the Google Maps Autocomplete API for a better user experience.</p><div class="tech caps">React.js · Tailwind CSS · Supabase · Google Gemini · Google Maps API</div></div><span class="yr"></span></li>
+    <li class="reveal entry"><span class="no">i.</span><div><h3>FoundationFirst</h3><span class="org">Lehigh HacksForJustice</span><p class="desc">Built a website that connects homeless and dehomed Americans with resources. Handled frontend development in React and Tailwind CSS and backend development with Supabase, and integrated Google Gemini and the Google Maps Autocomplete API for a better user experience.</p><div class="tech caps">React.js · Tailwind CSS · Supabase · Google Gemini · Google Maps API</div></div><span class="yr"></span></li>
   </ul>
 </section>
 
@@ -339,7 +344,7 @@
   </div>
 </section>
 
-<footer class="caps">© MMXXVI · Hardhik Mandadi</footer>
+<footer class="caps">Have a lovely day! · Hardhik Mandadi</footer>
 
 <script>
   // side rails: fade in after the greeting, highlight the current section, track scroll progress
