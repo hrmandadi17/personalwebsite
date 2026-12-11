@@ -132,6 +132,26 @@
   .reveal{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}
   .reveal.in{opacity:1;transform:none}
 
+  /* side rails (wide screens only) */
+  .rail{position:fixed;top:50%;z-index:3;transform:translateY(-50%);opacity:0;pointer-events:none;
+    transition:opacity .8s ease;display:none}
+  .rail.show{opacity:1;pointer-events:auto}
+  .rail-left{left:clamp(24px,3.2vw,56px)}
+  .rail-left ol{list-style:none;position:relative;padding-left:18px}
+  .rail-left ol::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
+  .rail-left .bar{position:absolute;left:0;top:4px;width:1px;height:0;background:var(--gold);transition:height .25s linear}
+  .rail-left li{margin:16px 0}
+  .rail-left a{display:flex;gap:12px;align-items:baseline;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#a8a297;transition:color .35s}
+  .rail-left a i{font-style:italic;letter-spacing:0;text-transform:none;font-size:13px;min-width:22px;color:inherit;font-family:"Cormorant Garamond",Georgia,serif}
+  .rail-left a:hover{color:var(--ink)}
+  .rail-left a.active{color:var(--ink)}
+  .rail-left a.active i{color:var(--gold)}
+  .rail-right{right:clamp(24px,3.2vw,56px);display:none;flex-direction:column;align-items:center;gap:18px}
+  .rail-right::before,.rail-right::after{content:"";width:1px;height:70px;background:var(--line)}
+  .rail-right span{writing-mode:vertical-rl;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#a8a297;white-space:nowrap}
+  .rail-right span b{font-weight:400;color:var(--gold)}
+  @media(min-width:1240px){.rail-left{display:block}.rail-right{display:flex}}
+  @media(prefers-reduced-motion:reduce){.rail{transition:none}}
   @media(max-width:900px) and (min-width:641px){.courses{grid-template-columns:1fr 1fr}.drops{grid-template-columns:1fr;gap:18px}.drop .cap{min-height:0}.drop .courses{grid-template-columns:1fr 1fr;gap:0 28px}}
   @media(max-width:640px){
     .orb{width:68px;height:88px}.orb .ph{font-size:7px;margin-bottom:10px}
@@ -152,6 +172,21 @@
 </style>
 </head>
 <body>
+
+<aside class="rail rail-left" aria-label="Section index">
+  <ol>
+    <span class="bar"></span>
+    <li><a href="#about"><i>i.</i>About Me</a></li>
+    <li><a href="#education"><i>ii.</i>Education</a></li>
+    <li><a href="#experience"><i>iii.</i>Experience</a></li>
+    <li><a href="#projects"><i>iv.</i>Projects</a></li>
+    <li><a href="#hobbies"><i>v.</i>Hobbies</a></li>
+    <li><a href="#contact"><i>vi.</i>Contact</a></li>
+  </ol>
+</aside>
+<aside class="rail rail-right" aria-hidden="true">
+  <span>Computer Engineering <b>·</b> Lehigh University <b>·</b> Class of 2027</span>
+</aside>
 
 <nav>
   <ul class="caps">
@@ -307,6 +342,24 @@
 <footer class="caps">© MMXXVI · Hardhik Mandadi</footer>
 
 <script>
+  // side rails: fade in after the greeting, highlight the current section, track scroll progress
+  (function(){
+    const rails=document.querySelectorAll('.rail'), hero=document.querySelector('.hero');
+    const links=[...document.querySelectorAll('.rail-left a')], bar=document.querySelector('.rail-left .bar');
+    const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+    const list=document.querySelector('.rail-left ol');
+    function update(){
+      const y=scrollY, vh=innerHeight;
+      const show=y>hero.offsetHeight*0.55;
+      rails.forEach(r=>r.classList.toggle('show',show));
+      let cur=-1; secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<vh*0.45) cur=i; });
+      if(innerHeight+y>=document.documentElement.scrollHeight-4) cur=secs.length-1;
+      links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+      const max=document.documentElement.scrollHeight-vh, p=max>0?Math.min(1,y/max):0;
+      bar.style.height=((list.offsetHeight-8)*p)+'px';
+    }
+    addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
+  })();
   /* ORBIT (turned off) — remove this line and the matching END ORBIT line to turn it back on
   // slow orbit of photo placeholders around the greeting
   (function(){
